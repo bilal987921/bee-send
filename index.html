@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bee Send — Secure 100GB+ P2P & Internet File Transfer</title>
+  <style>
+    :root {
+      --bg: #141310;
+      --card: #1f1d18;
+      --border: #332e26;
+      --gold: #eab308;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2e2614 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 52px 24px 80px; }
+    .hero { text-align: center; padding: 20px 0 44px; }
+    .logo {
+      width: 96px; height: 96px; border-radius: 22px;
+      box-shadow: 0 14px 40px rgba(234, 179, 8, 0.28);
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(234, 179, 8, 0.14); border: 1px solid rgba(234, 179, 8, 0.4);
+      color: #fde047; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; }
+    h1 span { color: var(--gold); }
+    .tagline { color: var(--muted); font-size: 1.12rem; margin: 12px auto 30px; max-width: 640px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 12px; font-weight: 700;
+      text-decoration: none; font-size: 1rem; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), #f59e0b); color: #14120d; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .meta { margin-top: 14px; font-size: 0.88rem; color: var(--muted); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin-top: 28px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.91rem; color: var(--muted); }
+    .verify-box {
+      margin-top: 32px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; text-align: center;
+    }
+    .verify-box code {
+      display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 8px;
+      background: #141310; border: 1px solid var(--border); color: #34d399; font-size: 0.9rem;
+    }
+    footer {
+      text-align: center; margin-top: 56px; color: var(--muted); font-size: 0.88rem;
+      border-top: 1px solid var(--border); padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <img src="bee_logo.png" alt="Bee Send Logo" class="logo" />
+      <div><span class="pill">v2.0.0 • 100GB+ Encrypted P2P &amp; Relay</span></div>
+      <h1><span>Bee</span> Send</h1>
+      <p class="tagline">
+        Send 100GB+ files and entire folders directly with AES-256-GCM encryption, auto-resume,
+        Pause/Resume, and zero cloud storage — over LAN or via short code over the Internet.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/bilal987921/bee-send/releases/latest">
+          ⬇ Download for Windows (.exe)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/bilal987921/bee-send">
+          View on GitHub
+        </a>
+      </div>
+      <p class="meta">Windows 10 / 11 (64-bit) • Free &amp; Open Source • End-to-End Encrypted</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>⚡ Turbo LAN Multi-Stream</h3>
+        <p>Up to 8 parallel encrypted TCP streams with 4 MB frames and OS buffer tuning for full gigabit speed.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Internet Code Mode</h3>
+        <p>Transfer anywhere behind NAT/CGNAT using only a short secret code via the zero-knowledge <code>bee_relay.py</code> server.</p>
+      </div>
+      <div class="card">
+        <h3>📁 Folders &amp; Multi-File Queue</h3>
+        <p>Drop multiple files or entire folders at once. Exact subfolder hierarchy is preserved safely on arrival.</p>
+      </div>
+      <div class="card">
+        <h3>⏸ Pause, Resume &amp; ETA</h3>
+        <p>Real-time speed (MB/s), ETA countdown, Pause/Resume, instant Cancel, and crash-safe atomic Auto-Resume.</p>
+      </div>
+    </section>
+
+    <section class="verify-box">
+      <h3>🛡 End-to-End Encrypted &amp; Verifiable</h3>
+      <p style="color: var(--muted); margin-top: 6px; font-size: 0.92rem;">
+        Every release includes a <strong>SHA256SUMS.txt</strong> checksum so you can verify your download in PowerShell:
+      </p>
+      <code>Get-FileHash ".\Bee Send.exe" -Algorithm SHA256</code>
+    </section>
+
+    <footer>
+      Bee Send v2.0.0 • Published by <strong>bilal987921</strong> • MIT License
+    </footer>
+  </div>
+</body>
+</html>
